@@ -1,11 +1,14 @@
 # Sparewise
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/sparewise-sparewise-rsstgc?v=586690a0dc6a2e85996845fe70cc8268)](https://m8ven.ai/mcp/sparewise-sparewise-rsstgc?s=readme)
+
 **See why your Windows drive is full, and free space safely.**
 
-Sparewise finds the space that developer and AI tools quietly fill: package caches, local AI
-models, Docker and WSL disks, browser and editor caches, plus ordinary Windows clutter. It tells
-you what each item is and whether it comes back by itself. It frees space only when you say so,
-and anything it moves can be put back.
+A free, honest PC cleaner for everyone: temp files, browser and app caches, Windows leftovers,
+big and duplicate files and programs you no longer use, plus the caches developer and AI tools
+quietly fill (package caches, local AI models, Docker and WSL disks). It tells you what each item
+is and whether it comes back by itself, frees space only when you say so, and most changes can
+be put back. It also shows if your PC has been crashing or your battery is worn.
 
 **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NHXHFH3CF1B)** · [Download the installer](../../releases/latest/download/Sparewise-win-Setup.exe) · [All downloads](../../releases/latest) · `npx sparewise` · Windows 10 and 11, x64 and ARM · Free
 
