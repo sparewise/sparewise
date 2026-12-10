@@ -1,6 +1,6 @@
 # Third-party notices
 
-Sparewise is proprietary software (see LICENSE). It includes the components below, each
+Sparewise is licensed under the GNU GPL version 3 (see LICENSE). It includes the components below, each
 used under its own license. Their licenses apply to those components only. Versions are those the
 current build uses (read from each package's metadata).
 

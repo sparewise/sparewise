@@ -1,0 +1,40 @@
+{
+  "name": "sparewise",
+  "version": "0.3.57",
+  "mcpName": "io.github.aiagenticdeveloper/sparewise",
+  "description": "See why your Windows drive is full and free space in ways you can undo: developer and AI tool caches, models, Docker and WSL. Also an MCP server for AI assistants.",
+  "keywords": [
+    "mcp",
+    "windows",
+    "cache",
+    "cleanup",
+    "cli",
+    "disk",
+    "disk-space",
+    "docker",
+    "huggingface",
+    "node_modules",
+    "ollama",
+    "storage",
+    "wsl"
+  ],
+  "homepage": "https://sparewise.app",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparewise/sparewise.git"
+  },
+  "bin": {
+    "sparewise": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "vendor/",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=16"
+  }
+}

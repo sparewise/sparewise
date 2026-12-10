@@ -1,0 +1,16 @@
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+*.db
+*.db-wal
+*.db-shm
+dist/
+npm/vendor/
+npm/*.tgz
+node_modules/
+build/
+# The npm launcher is source, unlike every other bin/ folder.
+!npm/bin/
+__pycache__/

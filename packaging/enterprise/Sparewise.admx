@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sparewise Group Policy template. Copy Sparewise.admx to %SystemRoot%\PolicyDefinitions (or the
+  domain's Central Store, \\DOMAIN\SYSVOL\DOMAIN\Policies\PolicyDefinitions) and en-US\Sparewise.adml
+  into the en-US folder beside it. The settings appear under
+  Computer Configuration (or User Configuration) > Administrative Templates > Sparewise.
+
+  Every setting writes a value under SOFTWARE\Policies\Sparewise. A machine setting (HKLM) wins
+  over a user setting (HKCU); a managed setting wins over the person's own policy.json, field by
+  field. A value Sparewise cannot read (wrong kind, unknown action name, relative path) makes the
+  whole policy fail closed: nothing runs without a person until it is fixed, and Settings says so.
+  The value names match DevStorage.Core/Engine/ManagedPolicy.cs; docs/enterprise/deploy.md explains Intune.
+-->
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <policyNamespaces>
+    <target prefix="sparewise" namespace="Sparewise.Policies" />
+    <using prefix="windows" namespace="Microsoft.Policies.Windows" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn>
+    <definitions>
+      <definition name="SUPPORTED_Sparewise_0_3_43" displayName="$(string.SUPPORTED_Sparewise_0_3_43)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="Sparewise" displayName="$(string.Sparewise)" explainText="$(string.Sparewise_Explain)" />
+    <category name="SparewiseAgents" displayName="$(string.SparewiseAgents)" explainText="$(string.SparewiseAgents_Explain)">
+      <parentCategory ref="Sparewise" />
+    </category>
+    <category name="SparewiseUpdates" displayName="$(string.SparewiseUpdates)">
+      <parentCategory ref="Sparewise" />
+    </category>
+    <category name="SparewiseUndo" displayName="$(string.SparewiseUndo)">
+      <parentCategory ref="Sparewise" />
+    </category>
+    <category name="SparewiseFleet" displayName="$(string.SparewiseFleet)">
+      <parentCategory ref="Sparewise" />
+    </category>
+  </categories>
+  <policies>
+
+    <!-- AI agents and autopilot -->
+    <policy name="DisableAgentChanges" class="Both" displayName="$(string.DisableAgentChanges)" explainText="$(string.DisableAgentChanges_Explain)"
+            key="SOFTWARE\Policies\Sparewise" valueName="DisableAgentChanges">
+      <parentCategory ref="SparewiseAgents" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+
+    <policy name="AllowUnattendedReversible" class="Both" displayName="$(string.AllowUnattendedReversible)" explainText="$(string.AllowUnattendedReversible_Explain)"
+            key="SOFTWARE\Policies\Sparewise" valueName="AllowUnattendedReversible">
+      <parentCategory ref="SparewiseAgents" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+
+    <policy name="MaxUnattendedGB" class="Both" displayName="$(string.MaxUnattendedGB)" explainText="$(string.MaxUnattendedGB_Explain)"
+            presentation="$(presentation.MaxUnattendedGB)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseAgents" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <decimal id="MaxUnattendedGB" valueName="MaxUnattendedGB" minValue="1" maxValue="1000000" required="true" />
+      </elements>
+    </policy>
+
+    <policy name="AutopilotFloorGB" class="Both" displayName="$(string.AutopilotFloorGB)" explainText="$(string.AutopilotFloorGB_Explain)"
+            presentation="$(presentation.AutopilotFloorGB)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseAgents" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <decimal id="AutopilotFloorGB" valueName="AutopilotFloorGB" minValue="0" maxValue="1000000" required="true" />
+      </elements>
+    </policy>
+
+    <policy name="UnattendedActions" class="Both" displayName="$(string.UnattendedActions)" explainText="$(string.UnattendedActions_Explain)"
+            presentation="$(presentation.UnattendedActions)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseAgents" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <multiText id="UnattendedActions" valueName="UnattendedActions" maxLength="64" maxStrings="16" />
+      </elements>
+    </policy>
+
+    <policy name="ExcludedPaths" class="Both" displayName="$(string.ExcludedPaths)" explainText="$(string.ExcludedPaths_Explain)"
+            presentation="$(presentation.ExcludedPaths)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseAgents" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <list id="ExcludedPaths" key="SOFTWARE\Policies\Sparewise\ExcludedPaths" />
+      </elements>
+    </policy>
+
+    <!-- Updates -->
+    <policy name="AutomaticUpdates" class="Both" displayName="$(string.AutomaticUpdates)" explainText="$(string.AutomaticUpdates_Explain)"
+            presentation="$(presentation.AutomaticUpdates)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseUpdates" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <enum id="AutomaticUpdates" valueName="AutomaticUpdates" required="true">
+          <item displayName="$(string.AutomaticUpdates_On)"><value><decimal value="1" /></value></item>
+          <item displayName="$(string.AutomaticUpdates_PauseAllowed)"><value><decimal value="2" /></value></item>
+          <item displayName="$(string.AutomaticUpdates_Off)"><value><decimal value="0" /></value></item>
+        </enum>
+      </elements>
+    </policy>
+
+    <!-- Undo window -->
+    <policy name="UndoRetentionDays" class="Both" displayName="$(string.UndoRetentionDays)" explainText="$(string.UndoRetentionDays_Explain)"
+            presentation="$(presentation.UndoRetentionDays)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseUndo" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <decimal id="UndoRetentionDays" valueName="UndoRetentionDays" minValue="1" maxValue="365" required="true" />
+      </elements>
+    </policy>
+
+    <policy name="UndoMaxGB" class="Both" displayName="$(string.UndoMaxGB)" explainText="$(string.UndoMaxGB_Explain)"
+            presentation="$(presentation.UndoMaxGB)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseUndo" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <decimal id="UndoMaxGB" valueName="UndoMaxGB" minValue="0" maxValue="1000000" required="true" />
+      </elements>
+    </policy>
+
+    <!-- Fleet report thresholds -->
+    <policy name="FleetAlertFreeBelowGB" class="Both" displayName="$(string.FleetAlertFreeBelowGB)" explainText="$(string.FleetAlertFreeBelowGB_Explain)"
+            presentation="$(presentation.FleetAlertFreeBelowGB)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseFleet" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <decimal id="FleetAlertFreeBelowGB" valueName="FleetAlertFreeBelowGB" minValue="0" maxValue="1000000" required="true" />
+      </elements>
+    </policy>
+
+    <policy name="FleetAlertDaysUntilFullBelow" class="Both" displayName="$(string.FleetAlertDaysUntilFullBelow)" explainText="$(string.FleetAlertDaysUntilFullBelow_Explain)"
+            presentation="$(presentation.FleetAlertDaysUntilFullBelow)" key="SOFTWARE\Policies\Sparewise">
+      <parentCategory ref="SparewiseFleet" />
+      <supportedOn ref="SUPPORTED_Sparewise_0_3_43" />
+      <elements>
+        <decimal id="FleetAlertDaysUntilFullBelow" valueName="FleetAlertDaysUntilFullBelow" minValue="0" maxValue="3650" required="true" />
+      </elements>
+    </policy>
+
+  </policies>
+</policyDefinitions>

@@ -1,0 +1,22 @@
+<Application x:Class="DevStorage.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:DevStorage.App"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <!-- Windows 11 Fluent styling (WPF-UI): theme brushes and control styles. -->
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark"/>
+                <ui:ControlsDictionary/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- WPF-UI's scroll bar arrows show only an icon, read aloud as "CaretUp24": named once each scroll bar loads. -->
+            <Style TargetType="ScrollBar" BasedOn="{StaticResource {x:Type ScrollBar}}">
+                <EventSetter Event="Loaded" Handler="OnScrollBarLoaded"/>
+                <!-- No pale track behind the thumb: it stood out on dark cards. -->
+                <Setter Property="Background" Value="Transparent"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

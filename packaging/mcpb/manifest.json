@@ -1,0 +1,30 @@
+{
+  "manifest_version": "0.2",
+  "name": "sparewise",
+  "display_name": "Sparewise",
+  "version": "0.0.0",
+  "description": "See why your C: drive is full and free space in ways you can undo: caches that rebuild themselves, AI models, Docker and WSL disks. Nothing is deleted for good.",
+  "long_description": "Sparewise lets Claude answer \"why is my drive full?\" on Windows and free space. It sizes developer, AI and Windows caches with a reason for each verdict, shows AI models one by one, what grew and when the drive may fill, and plans what to clear. Claude can read and plan freely; anything that changes the disk is reversible (set aside or Recycle Bin) and runs only within the limits you set in Sparewise. Nothing leaves your PC: no account, no telemetry. For the full app with Smart Scan and autopilot, get Sparewise from the Microsoft Store.",
+  "author": {
+    "name": "Sparewise",
+    "url": "https://sparewise.app"
+  },
+  "homepage": "https://sparewise.app",
+  "documentation": "https://sparewise.app",
+  "support": "https://github.com/sparewise/sparewise/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/sparewise.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/sparewise.exe",
+      "args": ["mcp"]
+    }
+  },
+  "tools_generated": true,
+  "keywords": ["disk space", "storage", "cache", "cleanup", "windows", "developer", "ai models", "docker", "wsl"],
+  "license": "GPL-3.0-or-later",
+  "compatibility": {
+    "platforms": ["win32"]
+  }
+}

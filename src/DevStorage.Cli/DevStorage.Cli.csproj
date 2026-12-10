@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevStorage.Core\DevStorage.Core.csproj" />
+    <ProjectReference Include="..\DevStorage.Data\DevStorage.Data.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>sparewise</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Product>Sparewise CLI</Product>
+    <Company>Sparewise</Company>
+    <Copyright>Copyright 2026 the Sparewise developer</Copyright>
+    <Version>0.1.0</Version>
+
+    <!-- Trimming takes the published binary from 36 MB to 10.8 MB, which matters
+         because download size is the friction that decides whether a CLI gets
+         tried at all. Verified end to end after trimming: SQLite, the registry
+         reads and the report encoding all still work. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The command line in the person's language: English text mapped to each translation (CliText). WithCulture=false:
+         a name like cli.de.json would otherwise be taken for a German satellite resource and left out of the program. -->
+    <EmbeddedResource Include="Localization\cli.*.json" LogicalName="%(Filename).json" WithCulture="false" />
+  </ItemGroup>
+</Project>

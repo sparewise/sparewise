@@ -28,11 +28,11 @@ Whatever a tool returns to an AI agent you connect (folder names, sizes) becomes
 agent's chat and goes to that agent's provider, like any file the agent reads. Sparewise itself
 sends nothing to it.
 
-## How changes are made safe
+## How changes are made
 
 - **One path for every change.** Plan → confirmation (or policy) → each step checked again against
   the rules at the moment it runs → applied → measured → recorded in the audit log.
-- **Deterministic rules decide what may be removed.** No AI model decides whether something is safe.
+- **Deterministic rules decide what may be removed.** No AI model decides whether something may be removed.
 - **Nothing is deleted outright** by normal use: items go to the Recycle Bin, an undo window on the
   same drive, or are compressed in place (reversible). Permanent release needs a person at a console
   and is not available to agents.
@@ -52,4 +52,9 @@ software already running as you, which could change files without Sparewise.
 ## Where Sparewise keeps its own files
 
 `%LocalAppData%\DevStorage`: scan history (SQLite), plans, policy, audit log, the undo window and logs.
-Nothing else is written outside the folders you ask it to clean.
+Outside that folder and the folders you ask it to clean, it writes only what you turn on:
+- the per-user Run key (`HKCU\...\Run`), when you turn on "start at sign-in" in Settings;
+- a per-user Task Scheduler task, when you run `report --to FOLDER --schedule`, and the report
+  files in the folder you name;
+- the per-user Explorer right-click menu entry (under `HKCU`), when you turn it on in Settings;
+- project archives, when you run `hibernate` (in the folder you name with `--to`, or its default place).
