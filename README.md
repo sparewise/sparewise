@@ -2,7 +2,7 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/sparewise-sparewise-rsstgc?v=586690a0dc6a2e85996845fe70cc8268)](https://m8ven.ai/mcp/sparewise-sparewise-rsstgc?s=readme)
 
-**See why your Windows drive is full, and free space safely.**
+**See why your Windows drive is full, and free space you can get back.**
 
 A free, honest PC cleaner for everyone: temp files, browser and app caches, Windows leftovers,
 big and duplicate files and programs you no longer use, plus the caches developer and AI tools
@@ -10,16 +10,16 @@ quietly fill (package caches, local AI models, Docker and WSL disks). It tells y
 is and whether it comes back by itself, frees space only when you say so, and most changes can
 be put back. It also shows if your PC has been crashing or your battery is worn.
 
-**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NHXHFH3CF1B)** · [Download the installer](../../releases/latest/download/Sparewise-win-Setup.exe) · [All downloads](../../releases/latest) · `npx sparewise` · Windows 10 and 11, x64 and ARM · Free
+**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9NHXHFH3CF1B)** · [Download the installer](../../releases/latest/download/Sparewise-win-Setup.exe) · [Portable zip, no install](../../releases/latest/download/Sparewise-win-x64.zip) · [All downloads](../../releases/latest) · `npx sparewise` · Windows 10 and 11, x64 and ARM · Free
 
-**[▶ Watch the 52-second video](docs/sparewise.mp4)**: what Sparewise finds, clears safely and can undo.
+**[▶ Watch the 52-second video](docs/sparewise.mp4)**: what Sparewise finds, clears and can undo.
 
-![Sparewise Home: how full the drive is, in parts, and how much can be freed safely](docs/home.png)
+![Sparewise Home: how full the drive is, in parts, and how much can be freed](docs/home.png)
 
 ## C: drive full? Start here
 
 1. **Get it without installing:** download [`Sparewise-win-x64.zip`](../../releases/latest/download/Sparewise-win-x64.zip) (about 80 MB), unzip it and run `Sparewise.App.exe`. (Or the [Microsoft Store](https://apps.microsoft.com/detail/9NHXHFH3CF1B) version if there is room to install.)
-2. **Press Smart Scan.** It takes about a minute and changes nothing. Home then says how much can be freed safely and what it is.
+2. **Press Smart Scan.** It takes about a minute and changes nothing. Home then says how much can be freed and what it is.
 3. **Choose Review and do it.** Only caches that rebuild by themselves and old Windows temporary files are ticked. They go to the Recycle Bin, so **the space comes back when you empty the Recycle Bin**; until then you can put it back.
 4. **Need space right now without removing anything?** *Free space now → Shrink unused folders* compresses folders you have not used in a month, like a zip file, and the space returns at once.
 5. **Still full?** It is usually one big thing: AI models, Docker or WSL disks, or a virtual machine. *What is using space* lists them largest first, each with the right way to shrink it (for example `docker system prune` and compacting the disk for Docker), because deleting those files directly can break the tool that made them.
@@ -59,7 +59,7 @@ so you can check that a download is the genuine one.
 - **Windows:** installers apps keep after updating, temporary files, update leftovers, old installers in Downloads, browser caches, the Recycle Bin, hibernation file
 - **Your own files:** large videos, duplicates and folders you have not opened in months. Reported only: Sparewise never removes these by itself.
 
-![What is using space: everything found, what can be cleared safely, and what grew since the last scan](docs/using-space.png)
+![What is using space: everything found, what can be cleared, and what grew since the last scan](docs/using-space.png)
 
 ## How it keeps you safe
 
@@ -96,8 +96,9 @@ Get Sparewise only from the [Microsoft Store](https://apps.microsoft.com/detail/
 **Is it free?** Yes, everything is free to use today. Later versions may add paid features; the
 version you have keeps the terms it came with (see [LICENSE](LICENSE)).
 
-**Where is the source code?** Sparewise is closed source. The "Source code" links that GitHub
-adds to every release contain only this README and the license files, not the program.
+**Where is the source code?** Here. Sparewise is open source under the GNU GPL version 3.
+To build it you need the .NET SDK named in `global.json`: `dotnet build DevStorage.sln`, then
+`dotnet test tests/DevStorage.Tests`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Who makes it?** One independent developer, not a company. Sparewise is published as an individual on the
 Microsoft Store and here on GitHub, and it is free: no account, no ads, no tracking.
@@ -113,6 +114,26 @@ fast drive map, Disk Cleanup) ask first, and you can say no.
 If Sparewise freed space for you, a ⭐ on this page helps other people find it.
 Problems and ideas are welcome in [Issues](../../issues).
 
+## Build from source
+
+You need Windows 10 or 11 and the .NET SDK version named in `global.json`.
+
+```
+git clone https://github.com/sparewise/sparewise
+cd sparewise
+dotnet build DevStorage.sln -c Release
+dotnet test tests/DevStorage.Tests -c Release --no-build
+```
+
+Run the app from `src/DevStorage.App/bin/Release/`, or the command line with
+`dotnet run --project src/DevStorage.Cli -- --help`. How the parts fit together is in
+[ARCHITECTURE.md](ARCHITECTURE.md); how AI agents use it is in [AGENTS.md](AGENTS.md).
+
+Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as
+[SECURITY.md](SECURITY.md) explains.
+
 ## License
 
-Free to use; proprietary. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).
+GNU GPL version 3 or later. See [LICENSE](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md)
+and [the Sparewise name](TRADEMARK.md).

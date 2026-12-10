@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <UpdateRepository Condition="'$(UpdateRepository)' == ''">https://github.com/sparewise/sparewise</UpdateRepository>
+    <BuildDateUtc Condition="'$(BuildDateUtc)' == ''">$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd'))</BuildDateUtc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DevStorage.Core\DevStorage.Core.csproj" />
+    <ProjectReference Include="..\DevStorage.Data\DevStorage.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="System.Management" Version="10.0.12" />
+    <PackageReference Include="Velopack" Version="1.2.158" />
+    <!-- Releases are published here; in-app updates and "Report a problem" use it.
+         A build can point it elsewhere with -p:UpdateRepository=https://github.com/owner/repo. -->
+    <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
+    <!-- The day this copy was built; when automatic updates are off, a copy 60 days old says so once in the menu. -->
+    <AssemblyMetadata Include="BuildDateUtc" Value="$(BuildDateUtc)" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Program.Main runs Velopack's hooks before WPF starts (see Program.cs). -->
+    <StartupObject>DevStorage.App.Program</StartupObject>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Sharp text on every monitor (Per-Monitor V2) and long paths: see app.manifest. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- .NET's own translated exception messages are not needed: the app ships its 30 languages itself. 9 MB less. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- File properties. Unsigned and anonymous is a far worse combination
+         than merely unsigned: a publisher name is the cheapest credibility
+         available before a certificate exists. -->
+    <AssemblyName>Sparewise.App</AssemblyName>
+    <Product>Sparewise</Product>
+    <AssemblyTitle>Sparewise</AssemblyTitle>
+    <Description>Finds disk space left behind by development and AI tooling. Never deletes anything.</Description>
+    <Company>Sparewise</Company>
+    <Copyright>Copyright 2026 the Sparewise developer</Copyright>
+    <Version>0.1.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Microsoft Store build (packaging/msix/build-store.ps1): tells a start at sign-in (the package's
+       startup task, which cannot pass arguments) from a normal start, through StoreActivation's COM
+       calls rather than a Windows SDK target, which would add a 53 MB library to the package. -->
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(StoreBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);STORE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Also a WPF resource, for the title bar icon. -->
+    <Resource Include="app.ico" />
+    <EmbeddedResource Include="Localization\*.json" LogicalName="DevStorage.App.Localization.%(Filename).json" />
+  </ItemGroup>
+
+</Project>

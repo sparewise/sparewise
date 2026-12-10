@@ -1,0 +1,19 @@
+name: Build and test
+
+# Started by hand (Actions tab > Build and test > Run workflow), so it uses no minutes on its own.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet build DevStorage.sln -c Release
+      - run: dotnet test tests/DevStorage.Tests -c Release --no-build

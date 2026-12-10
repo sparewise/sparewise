@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Everything except the view model tests runs on any OS, so the Core that
+       macOS and Linux users depend on is tested on those systems too. -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="!$([MSBuild]::IsOSPlatform('Windows'))">
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <!-- UseWPF swaps in the WPF implicit-using set, which drops these. -->
+    <Using Include="System.IO" />
+    <Using Include="System.Threading" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DevStorage.Core\DevStorage.Core.csproj" />
+    <ProjectReference Include="..\..\src\DevStorage.Data\DevStorage.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <ProjectReference Include="..\..\src\DevStorage.App\DevStorage.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!$([MSBuild]::IsOSPlatform('Windows'))">
+    <!-- Every test file that uses DevStorage.App (the WPF view models) must be listed here. -->
+    <Compile Remove="MainViewModelTests.cs;ProjectScanViewModelTests.cs;DeleteSelectionTests.cs;SortByIdleTests.cs;CompressionPanelTests.cs;UpdatesTests.cs;ReportsPanelTests.cs;XamlIconTests.cs;ViewPreferenceTests.cs;SettingsPanelTests.cs;OverviewPanelTests.cs;NavigationTests.cs;DriveMapViewModelTests.cs;AppsPanelTests.cs;SystemPanelTests.cs;LocalizationTests.cs;ResultCardTests.cs;ImageFingerprintTests.cs;CountUpTests.cs;TrayTextTests.cs;ComebackPanelTests.cs;AskPanelTests.cs;TextScaleTests.cs;TidyPanelTests.cs;AppUpdatesPanelTests.cs;WslPanelTests.cs;NpmPanelTests.cs;FastMapTests.cs;SimilarVideosRealTest.cs;HeldPanelTests.cs;SlowCardTests.cs;RateButtonTests.cs;FirstCheckTests.cs;DriveTileShareTests.cs;MinimumRowTests.cs;BinOverflowTests.cs;StoreActivationTests.cs;HibernatePanelTests.cs;ShareTests.cs;BackgroundTests.cs;OldVersionNoticeTests.cs;ReportSummaryTests.cs;PluralRulesTests.cs;ManagedSettingsPanelTests.cs;FileIndexViewModelTests.cs;StartupTimingTests.cs;ProgressiveSmartScanTests.cs;PendingPlansTests.cs;LiveStatsTests.cs;ExplorerMenuTests.cs;ExplorerArgumentTests.cs" />
+  </ItemGroup>
+
+</Project>

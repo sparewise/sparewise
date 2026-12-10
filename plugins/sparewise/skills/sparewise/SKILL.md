@@ -1,6 +1,6 @@
 ---
 name: sparewise
-description: Use when the person asks why their Windows drive is full or their PC is slow, what is using disk space, what a folder is or whether it can be deleted, whether their files are backed up, or how to free space safely. Answers come from the Sparewise MCP server on their PC; it never deletes permanently.
+description: Use when the person asks why their Windows drive is full or their PC is slow, what is using disk space, what a folder is or whether it can be deleted, whether their files are backed up, or how to free space. Answers come from the Sparewise MCP server on their PC; it never deletes permanently.
 ---
 
 # Sparewise

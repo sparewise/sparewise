@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                           revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>Sparewise</displayName>
+  <description>Settings for Sparewise, the disk-space tool for developers and AI work: what AI agents and autopilot may do without a person, updates, the undo window and fleet report alerts.</description>
+  <resources>
+    <stringTable>
+      <string id="SUPPORTED_Sparewise_0_3_43">Sparewise 0.3.43 or later</string>
+      <string id="Sparewise">Sparewise</string>
+      <string id="Sparewise_Explain">A machine setting (Computer Configuration) wins over a user setting; a managed setting wins over the person's own settings file, one setting at a time. If any value here cannot be read by Sparewise, the whole policy fails closed: nothing runs without a person until it is fixed, and the Settings screen says so. Sparewise never deletes anything permanently and sends nothing anywhere.</string>
+      <string id="SparewiseAgents">AI agents and autopilot</string>
+      <string id="SparewiseAgents_Explain">What connected AI agents (over MCP) and autopilot may change without a person confirming. Every change is reversible, recorded in the Windows Application log under source Sparewise, and listed in Settings with Undo.</string>
+      <string id="SparewiseUpdates">Updates</string>
+      <string id="SparewiseUndo">Undo window</string>
+      <string id="SparewiseFleet">Fleet reports</string>
+
+      <string id="DisableAgentChanges">Disable unattended changes by AI agents and autopilot</string>
+      <string id="DisableAgentChanges_Explain">Enabled: AI agents connected over MCP and autopilot may change nothing on this computer without a person confirming, whatever the other settings say. Agents can still read and plan. The Settings screen shows the agent and autopilot switches off and locked.
+
+Disabled or not configured: the other settings in this folder, and then the person's own settings, decide.</string>
+
+      <string id="AllowUnattendedReversible">Allow agents to apply reversible plans without asking</string>
+      <string id="AllowUnattendedReversible_Explain">Enabled: an AI agent may apply a plan whose every step Sparewise can undo (shrinking by compressing, or setting aside in the undo window), up to the size limit. Changes that go to the Recycle Bin always need a person. Autopilot needs this permission too.
+
+Disabled: every change needs a person, and the person cannot turn the switch on.
+
+Not configured: the person decides in Settings.</string>
+
+      <string id="MaxUnattendedGB">Most an agent may change without asking (GB)</string>
+      <string id="MaxUnattendedGB_Explain">The largest plan an AI agent may apply without a person, in gigabytes. Sparewise's own default is 20 GB.
+
+Not configured: the person's own setting applies.</string>
+
+      <string id="AutopilotFloorGB">Autopilot: free space to keep (GB)</string>
+      <string id="AutopilotFloorGB_Explain">When free space on the drive Sparewise is installed on drops below this many gigabytes, the notification-area copy compresses folders not used for a month, at most once a day, and tells the person how to undo it. It only ever compresses; it never removes anything. 0 turns autopilot off and the person cannot turn it on. Autopilot also needs "Allow agents to apply reversible plans without asking".
+
+Not configured: the person decides in Settings.</string>
+
+      <string id="UnattendedActions">System actions agents may apply without asking</string>
+      <string id="UnattendedActions_Explain">One action name per line. Known names: startup-off, startup-on, clean-junk, npm-uninstall, npm-install, wsl-sparse, cache-unused, model-share. An empty list allows none. A name Sparewise does not know makes the whole policy fail closed.
+
+Startup tasks for all users, anything needing administrator rights and uninstalling programs are never actions an agent can take.
+
+Not configured: the person's own list applies.</string>
+
+      <string id="ExcludedPaths">Folders Sparewise must never touch</string>
+      <string id="ExcludedPaths_Explain">Full paths or patterns that are never planned, shrunk, set aside or removed, with everything inside them. Patterns: * is any characters within one folder name, ** any number of folders, ? one character. Examples: C:\Work\keep, C:\Work\*\cache, **\keep-*. A pattern must start with a drive or with **. A relative path makes the whole policy fail closed, because a path that matched nothing would protect nothing.
+
+This list replaces the person's own list; it does not add to it.</string>
+
+      <string id="AutomaticUpdates">Automatic updates</string>
+      <string id="AutomaticUpdates_Explain">On: the installed copy downloads a newer release in the background and installs it when Sparewise closes; the person cannot turn this off.
+
+Pause allowed: the same, but the person may turn it off in Settings (Sparewise's own default).
+
+Off: Sparewise never checks for or downloads updates; deploy new versions yourself. The Settings screen shows the switch off and locked.
+
+This applies to the installed (Velopack) copy. The Microsoft Store copy is updated by the Store and its policies.</string>
+      <string id="AutomaticUpdates_On">On</string>
+      <string id="AutomaticUpdates_PauseAllowed">Pause allowed</string>
+      <string id="AutomaticUpdates_Off">Off</string>
+
+      <string id="UndoRetentionDays">Undo window: days to keep set-aside items</string>
+      <string id="UndoRetentionDays_Explain">How many days an item moved to the undo window can still be put back before it goes to the Recycle Bin. 1 to 365. Sparewise's own default is 14 days. Nothing is ever deleted permanently by this setting.</string>
+
+      <string id="UndoMaxGB">Undo window: most it may hold (GB)</string>
+      <string id="UndoMaxGB_Explain">When the undo window holds more than this many gigabytes, the oldest items go to the Recycle Bin first, until it fits. 0 means no limit (Sparewise's own default). Nothing is ever deleted permanently by this setting.</string>
+
+      <string id="FleetAlertFreeBelowGB">Fleet report: flag machines with less free space than (GB)</string>
+      <string id="FleetAlertFreeBelowGB_Explain">In the shared-folder fleet summary (sparewise report --summary), a machine with less free space than this is flagged with an alert. 0 turns the alert off.</string>
+
+      <string id="FleetAlertDaysUntilFullBelow">Fleet report: flag machines that fill up within (days)</string>
+      <string id="FleetAlertDaysUntilFullBelow_Explain">In the shared-folder fleet summary, a machine whose drive may be full within this many days (from its own scan history) is flagged with an alert. 0 turns the alert off.</string>
+    </stringTable>
+
+    <presentationTable>
+      <presentation id="MaxUnattendedGB">
+        <decimalTextBox refId="MaxUnattendedGB" defaultValue="20">Gigabytes:</decimalTextBox>
+      </presentation>
+      <presentation id="AutopilotFloorGB">
+        <decimalTextBox refId="AutopilotFloorGB" defaultValue="50">Gigabytes free to keep (0 = autopilot off):</decimalTextBox>
+      </presentation>
+      <presentation id="UnattendedActions">
+        <multiTextBox refId="UnattendedActions">Action names, one per line:</multiTextBox>
+      </presentation>
+      <presentation id="ExcludedPaths">
+        <listBox refId="ExcludedPaths">Folders and patterns:</listBox>
+      </presentation>
+      <presentation id="AutomaticUpdates">
+        <dropdownList refId="AutomaticUpdates" defaultItem="1">Automatic updates:</dropdownList>
+      </presentation>
+      <presentation id="UndoRetentionDays">
+        <decimalTextBox refId="UndoRetentionDays" defaultValue="14">Days:</decimalTextBox>
+      </presentation>
+      <presentation id="UndoMaxGB">
+        <decimalTextBox refId="UndoMaxGB" defaultValue="0">Gigabytes (0 = no limit):</decimalTextBox>
+      </presentation>
+      <presentation id="FleetAlertFreeBelowGB">
+        <decimalTextBox refId="FleetAlertFreeBelowGB" defaultValue="20">Gigabytes (0 = off):</decimalTextBox>
+      </presentation>
+      <presentation id="FleetAlertDaysUntilFullBelow">
+        <decimalTextBox refId="FleetAlertDaysUntilFullBelow" defaultValue="30">Days (0 = off):</decimalTextBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

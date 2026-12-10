@@ -1,0 +1,359 @@
+{
+    "bomFormat":  "CycloneDX",
+    "specVersion":  "1.5",
+    "serialNumber":  "urn:uuid:47c9c198-97b1-48a0-a8d9-d4445734feae",
+    "version":  1,
+    "metadata":  {
+                     "timestamp":  "2026-10-12T08:52:25Z",
+                     "tools":  [
+                                   {
+                                       "vendor":  "Sparewise",
+                                       "name":  "New-Sbom.ps1",
+                                       "version":  "1.0"
+                                   },
+                                   {
+                                       "vendor":  "Microsoft",
+                                       "name":  "dotnet list package",
+                                       "version":  "10.0.401"
+                                   }
+                               ],
+                     "component":  {
+                                       "type":  "application",
+                                       "bom-ref":  "sparewise:Sparewise@0.3.43",
+                                       "name":  "Sparewise",
+                                       "version":  "0.3.43",
+                                       "description":  "Disk-space tool for developers and AI work on Windows: app, CLI and MCP server. GPL-3.0-or-later; nothing leaves the PC.",
+                                       "supplier":  {
+                                                        "name":  "Sparewise",
+                                                        "url":  [
+                                                                    "https://sparewise.app"
+                                                                ]
+                                                    },
+                                       "components":  [
+                                                          {
+                                                              "type":  "application",
+                                                              "bom-ref":  "sparewise:Sparewise.App@0.3.43",
+                                                              "name":  "Sparewise.App",
+                                                              "version":  "0.3.43",
+                                                              "description":  "The Windows app (WPF) and notification-area monitor",
+                                                              "supplier":  {
+                                                                               "name":  "Sparewise"
+                                                                           }
+                                                          },
+                                                          {
+                                                              "type":  "application",
+                                                              "bom-ref":  "sparewise:sparewise@0.3.43",
+                                                              "name":  "sparewise",
+                                                              "version":  "0.3.43",
+                                                              "description":  "The command line and MCP server (stdio)",
+                                                              "supplier":  {
+                                                                               "name":  "Sparewise"
+                                                                           }
+                                                          },
+                                                          {
+                                                              "type":  "application",
+                                                              "bom-ref":  "sparewise:DevStorage.Core@0.3.43",
+                                                              "name":  "DevStorage.Core",
+                                                              "version":  "0.3.43",
+                                                              "description":  "The engine: scanning, verdicts, planning, undo window",
+                                                              "supplier":  {
+                                                                               "name":  "Sparewise"
+                                                                           }
+                                                          },
+                                                          {
+                                                              "type":  "application",
+                                                              "bom-ref":  "sparewise:DevStorage.Data@0.3.43",
+                                                              "name":  "DevStorage.Data",
+                                                              "version":  "0.3.43",
+                                                              "description":  "Scan history (SQLite)",
+                                                              "supplier":  {
+                                                                               "name":  "Sparewise"
+                                                                           }
+                                                          }
+                                                      ]
+                                   },
+                     "properties":  [
+                                        {
+                                            "name":  "runtime",
+                                            "value":  ".NET 10 (self-contained in the installer, portable zip and npm package; the Store package uses the same)"
+                                        },
+                                        {
+                                            "name":  "platform",
+                                            "value":  "Windows 10 1809 or later, x64"
+                                        },
+                                        {
+                                            "name":  "source",
+                                            "value":  "dotnet list package --include-transitive over src/*.csproj"
+                                        },
+                                        {
+                                            "name":  "note",
+                                            "value":  "Installer: Velopack (listed as a package). Store package tooling (Windows SDK makeappx/signtool) and the Obfuscar build tool are build-time only and not shipped."
+                                        }
+                                    ]
+                 },
+    "components":  [
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/CommunityToolkit.Mvvm@8.4.2",
+                           "name":  "CommunityToolkit.Mvvm",
+                           "version":  "8.4.2",
+                           "purl":  "pkg:nuget/CommunityToolkit.Mvvm@8.4.2",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "direct"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12",
+                           "name":  "Microsoft.Data.Sqlite.Core",
+                           "version":  "10.0.12",
+                           "purl":  "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "transitive"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App, sparewise, DevStorage.Data"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Data.Sqlite@10.0.12",
+                           "name":  "Microsoft.Data.Sqlite",
+                           "version":  "10.0.12",
+                           "purl":  "pkg:nuget/Microsoft.Data.Sqlite@10.0.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "direct"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App, sparewise, DevStorage.Data"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.NET.ILLink.Tasks@10.0.12",
+                           "name":  "Microsoft.NET.ILLink.Tasks",
+                           "version":  "10.0.12",
+                           "purl":  "pkg:nuget/Microsoft.NET.ILLink.Tasks@10.0.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "direct"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "sparewise"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+                           "name":  "SQLitePCLRaw.bundle_e_sqlite3",
+                           "version":  "2.1.12",
+                           "purl":  "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "transitive"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App, sparewise, DevStorage.Data"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/SQLitePCLRaw.core@2.1.12",
+                           "name":  "SQLitePCLRaw.core",
+                           "version":  "2.1.12",
+                           "purl":  "pkg:nuget/SQLitePCLRaw.core@2.1.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "transitive"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App, sparewise, DevStorage.Data"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+                           "name":  "SQLitePCLRaw.lib.e_sqlite3",
+                           "version":  "2.1.12",
+                           "purl":  "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "transitive"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App, sparewise, DevStorage.Data"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12",
+                           "name":  "SQLitePCLRaw.provider.e_sqlite3",
+                           "version":  "2.1.12",
+                           "purl":  "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "transitive"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App, sparewise, DevStorage.Data"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/System.Management@10.0.12",
+                           "name":  "System.Management",
+                           "version":  "10.0.12",
+                           "purl":  "pkg:nuget/System.Management@10.0.12",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "direct"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Velopack@1.2.158",
+                           "name":  "Velopack",
+                           "version":  "1.2.158",
+                           "purl":  "pkg:nuget/Velopack@1.2.158",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "direct"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/WPF-UI.Abstractions@4.3.0",
+                           "name":  "WPF-UI.Abstractions",
+                           "version":  "4.3.0",
+                           "purl":  "pkg:nuget/WPF-UI.Abstractions@4.3.0",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "transitive"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/WPF-UI@4.3.0",
+                           "name":  "WPF-UI",
+                           "version":  "4.3.0",
+                           "purl":  "pkg:nuget/WPF-UI@4.3.0",
+                           "scope":  "required",
+                           "properties":  [
+                                              {
+                                                  "name":  "sparewise:dependency",
+                                                  "value":  "direct"
+                                              },
+                                              {
+                                                  "name":  "sparewise:used-by",
+                                                  "value":  "Sparewise.App"
+                                              }
+                                          ]
+                       }
+                   ],
+    "dependencies":  [
+                         {
+                             "ref":  "sparewise:Sparewise.App@0.3.43",
+                             "dependsOn":  [
+                                               "pkg:nuget/CommunityToolkit.Mvvm@8.4.2",
+                                               "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12",
+                                               "pkg:nuget/Microsoft.Data.Sqlite@10.0.12",
+                                               "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.core@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12",
+                                               "pkg:nuget/System.Management@10.0.12",
+                                               "pkg:nuget/Velopack@1.2.158",
+                                               "pkg:nuget/WPF-UI.Abstractions@4.3.0",
+                                               "pkg:nuget/WPF-UI@4.3.0"
+                                           ]
+                         },
+                         {
+                             "ref":  "sparewise:sparewise@0.3.43",
+                             "dependsOn":  [
+                                               "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12",
+                                               "pkg:nuget/Microsoft.Data.Sqlite@10.0.12",
+                                               "pkg:nuget/Microsoft.NET.ILLink.Tasks@10.0.12",
+                                               "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.core@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12"
+                                           ]
+                         },
+                         {
+                             "ref":  "sparewise:DevStorage.Core@0.3.43",
+                             "dependsOn":  [
+
+                                           ]
+                         },
+                         {
+                             "ref":  "sparewise:DevStorage.Data@0.3.43",
+                             "dependsOn":  [
+                                               "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.12",
+                                               "pkg:nuget/Microsoft.Data.Sqlite@10.0.12",
+                                               "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.core@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+                                               "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12"
+                                           ]
+                         }
+                     ]
+}
