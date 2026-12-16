@@ -141,6 +141,7 @@ public sealed class HibernatePanelTests : IDisposable
         Assert.True(Allowed(Path.Combine(Project, "node_modules")));
         Assert.False(Allowed(Path.Combine(Project, "src")));
         Assert.False(Allowed(Path.Combine(Project, "missing")));
+        Directory.CreateDirectory(Path.Combine(Project, ".git"));   // git is only asked inside a repository
         var original = DevStorage.Core.Scanning.GitTracked.PrintsAnything;
         try
         {

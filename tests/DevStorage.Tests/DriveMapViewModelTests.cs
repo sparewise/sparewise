@@ -27,7 +27,7 @@ public sealed class DriveMapViewModelTests
         s.CreateFile("games/save.bin", 2000);
         s.CreateFile("note.txt", 100);
 
-        var vm = new MainViewModel(new EmptyScanner(), null, new FakeClipboard()) { MapHistoryFolder = NoHistory() };
+        var vm = new MainViewModel(new EmptyScanner(), null, new FakeClipboard()) { MapHistoryFolder = NoHistory(), Rights = () => MainViewModel.AdminRights.None };   // the folder walk, whatever rights the test runs with
         vm.SetDriveMapSize(600, 300);
         vm.SelectedMapDrive = s.Root;
 
