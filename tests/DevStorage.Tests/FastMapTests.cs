@@ -32,6 +32,7 @@ public sealed class FastMapTests
         {
             SelectedMapDrive = s.Root,
             MapHistoryFolder = history,
+            MftSnapshotFolder = Path.Combine(s.Root, "no-snapshots"),   // never one another test or this PC left
             Rights = () => rights,
             CliPath = cli ?? Path.Combine(s.Root, "no-cli.exe"),
             RunElevated = elevated ?? ((_, _) => throw new InvalidOperationException("No prompt expected"))

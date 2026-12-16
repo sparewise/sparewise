@@ -728,19 +728,22 @@ public static class MftReader
 
     /// <summary>
     /// The whole drive's map from its saved snapshot, without administrator rights and without reading the drive:
-    /// as of the last fast map (<see cref="SnapshotTimeUtc"/>). Null when there is no readable snapshot. Only the
-    /// drive root, since the snapshot's tree is built from the root; the window opens the chosen folder in it.
+    /// as of the last fast map (<see cref="SnapshotTimeUtc"/>). For a folder, only that folder's part. Null when there
+    /// is no readable snapshot, or the folder is not in it (made since), so the caller maps the usual way.
     /// </summary>
-    public static FolderTree? TreeFromSnapshot(string driveRoot, string? snapshotFolder = null)
+    public static FolderTree? TreeFromSnapshot(string folder, string? snapshotFolder = null)
     {
-        var path = SnapshotPath(driveRoot, snapshotFolder);
+        var path = SnapshotPath(folder, snapshotFolder);
         if (!File.Exists(path)) return null;
         try
         {
             var started = System.Diagnostics.Stopwatch.StartNew();
             var snapshot = MftSnapshot.Load(path);
-            var root = Path.GetPathRoot(Path.GetFullPath(driveRoot))!;
-            return Build(snapshot.Index, root, started);
+            var full = Path.GetFullPath(folder);
+            var root = Path.GetPathRoot(full)!;
+            var tree = Build(snapshot.Index, root, started);
+            var rest = full[root.Length..].Trim('\\');
+            return rest.Length == 0 ? tree : Subtree(tree, rest);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or EndOfStreamException or UnauthorizedAccessException)
         {

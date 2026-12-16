@@ -489,6 +489,18 @@ public sealed partial class MftReaderTests
             MftSnapshot.Save(new MftSnapshot(geometry.VolumeSerial, 1, 2, index), file);
             var back = MftReader.FileIndexOf(MftSnapshot.Load(file).Index, @"X:\", @"X:\", 100, built)!;
             Assert.Equal(all, back.Under(@"X:\").OrderBy(f => f.Path, StringComparer.Ordinal));
+
+            // A folder's map from the snapshot is that folder, not the whole drive; one it does not know gives none.
+            var snapshots = Path.Combine(Path.GetDirectoryName(file)!, Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(snapshots);
+            try
+            {
+                File.Copy(file, Path.Combine(snapshots, "X.mftsnap"));
+                Assert.Equal(@"X:\", MftReader.TreeFromSnapshot(@"X:\", snapshots)!.Root.FullPath);
+                Assert.Equal(@"X:\Projects", MftReader.TreeFromSnapshot(@"X:\Projects\", snapshots)!.Root.FullPath);
+                Assert.Null(MftReader.TreeFromSnapshot(@"X:\Made since", snapshots));
+            }
+            finally { Directory.Delete(snapshots, true); }
         }
         finally { File.Delete(file); }
     }
