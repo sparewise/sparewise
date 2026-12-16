@@ -1,0 +1,58 @@
+name: Release build
+
+# Builds the release files from this repository's source on GitHub's own machines, so anyone can see
+# which commit and which steps made them. Started by hand with the version to build.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, for example 0.3.59"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check the version
+        shell: pwsh
+        run: if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Use a version such as 0.3.59" }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Test
+        run: dotnet test tests/DevStorage.Tests -c Release
+      - name: Install the Velopack packaging tool
+        run: dotnet tool install -g vpk --version 1.2.158
+      - name: Build the installer and the portable zips
+        shell: pwsh
+        run: ./packaging/build-installer.ps1 -Version $env:VERSION
+      - name: Collect the files and their checksums
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory out | Out-Null
+          Copy-Item build/installer/* out -Recurse
+          Copy-Item dist/Sparewise-win-x64.zip, dist/Sparewise-win-arm64.zip out
+          Get-ChildItem out -File | Sort-Object Name |
+            ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name } |
+            Tee-Object out/SHA256SUMS.txt
+      - name: Record where the files were built
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "out/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sparewise-unsigned
+          path: out
+          if-no-files-found: error

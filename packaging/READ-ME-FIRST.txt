@@ -1,0 +1,56 @@
+Sparewise
+=========
+
+What it does
+------------
+Shows why your drive is full and frees space you can get back: caches that rebuild by
+themselves (npm, pip, browsers, AI coding tools), local AI models, Docker and
+WSL disks, old installers, Windows leftovers, and folders you no longer use.
+
+What it changes, and how you get it back
+----------------------------------------
+Scanning changes nothing on your disk.
+
+Nothing is changed without asking you first. What Sparewise moves goes to the
+Recycle Bin or is set aside, and can usually be put back. The space comes
+back when the Recycle Bin is emptied; Sparewise never empties it for you.
+
+Files a program has open stay where they are, and the result says so.
+
+It never removes your documents, photos, Downloads, project source, model
+weights or virtual machine disks by itself. For those it shows what they are
+and the right way to remove them, with the program's own uninstaller or
+command.
+
+Without administrator rights
+----------------------------
+Everything works as a standard user. The few things that need Windows' own
+admin tools (the fast drive map, Disk Cleanup, hibernation) ask first and fall
+back when you say no.
+
+Private
+-------
+No account, no telemetry: nothing about you or your files is sent anywhere.
+It goes online for these only: once a day it asks GitHub whether a newer
+version exists and downloads it (Settings > App turns this off); Smart Scan
+asks Windows' winget which programs have updates; reinstalling an npm tool
+you removed downloads it; Report a problem opens your browser.
+
+For AI assistants
+-----------------
+sparewise.exe is also an MCP server (sparewise.exe mcp). Settings > Connect AI
+assistants connects Claude, Cursor and VS Code in one click, and copies the
+command for Claude Code and Codex. An assistant can read and plan freely; it
+can change the disk only within the limits you set in Settings, and never
+permanently.
+
+Terms
+-----
+Sparewise is free and provided as is, without warranty. You decide every
+change; keep backups of anything you cannot afford to lose. Full terms:
+https://sparewise.app/terms/ and the LICENSE file.
+
+Windows may warn the first time
+-------------------------------
+Sparewise is not code-signed yet, so Windows SmartScreen may say "Windows
+protected your PC". Choose "More info", then "Run anyway".

@@ -133,6 +133,12 @@ Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as
 [SECURITY.md](SECURITY.md) explains.
 
+## Code signing policy
+
+The Microsoft Store copy is signed by Microsoft. The files on GitHub are not signed yet; we are applying to the
+SignPath Foundation, which signs open-source programs for free. Roles, privacy and how to check a download:
+[code signing policy](https://sparewise.app/code-signing/).
+
 ## License
 
 GNU GPL version 3 or later. See [LICENSE](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md)
